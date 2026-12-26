@@ -33,9 +33,10 @@ body {
 }
 
 .deck-side {
-  width: 168px;
-  flex: 0 0 168px;
+  width: 178px;
+  flex: 0 0 178px;
   padding: 10px;
+  overflow-x: hidden;
   overflow-y: auto;
   background: var(--side);
   border-right: 1px solid #10103a;
@@ -104,29 +105,38 @@ body {
   height: 44px;
   align-items: center;
   justify-content: space-between;
-  padding: 0 18px;
+  gap: 12px;
+  padding: 0 14px;
   border-top: 1px solid var(--grid);
-  font-size: 17px;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
   color: var(--muted);
   background: #ffffff;
 }
 
 .deck-actions {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
 }
 
 .deck-bar button {
-  padding: 5px 12px;
+  height: 28px;
+  padding: 0 11px;
   border: 1px solid var(--grid);
+  border-radius: 4px;
   background: transparent;
   color: var(--ink);
-  font: inherit;
-  font-size: 17px;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1;
   cursor: pointer;
+  white-space: nowrap;
 }
 
-.deck-bar button:hover {
+.deck-bar button:hover,
+.deck-bar button.active {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--white);

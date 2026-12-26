@@ -1,0 +1,506 @@
+/* LeverMaTH 课堂交互小组件样式：复用主题变量，自动适配深浅底色。 */
+
+.lm-widget {
+  --lm-ok: #2e8540;
+  --lm-bad: #c93b32;
+  --lm-warn: #b7791f;
+  --lm-card: color-mix(in srgb, var(--ink) 4%, var(--bg));
+  --lm-card-hover: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  --lm-line: color-mix(in srgb, var(--grid) 92%, var(--ink) 8%);
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  box-sizing: border-box;
+}
+
+.lm-widget *,
+.lm-widget *::before,
+.lm-widget *::after {
+  box-sizing: border-box;
+}
+
+.lm-w-view {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lm-w-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lm-w-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lm-w-mini-btn {
+  padding: 5px 12px;
+  border: 1px solid var(--lm-line);
+  border-radius: 5px;
+  background: var(--lm-card);
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
+}
+
+.lm-w-mini-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.lm-w-mini-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+/* 1. 点击揭晓 / 标签切换（reveal） */
+.lm-rev-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lm-rev-trigger {
+  padding: 8px 16px;
+  border: 1px solid var(--lm-line);
+  border-radius: 6px;
+  background: var(--lm-card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.lm-rev-trigger:hover {
+  border-color: var(--accent);
+  background: var(--lm-card-hover);
+}
+
+.lm-rev-trigger.on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.lm-rev-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.lm-rev-item {
+  border: 1px solid var(--lm-line);
+  border-radius: 8px;
+  background: var(--lm-card);
+  overflow: hidden;
+}
+
+.lm-rev-item-btn {
+  width: 100%;
+  text-align: left;
+  padding: 11px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lm-rev-item-btn:hover {
+  background: var(--lm-card-hover);
+}
+
+.lm-rev-item-btn .lm-rev-arrow {
+  font-size: 14px;
+  color: var(--muted);
+  transition: transform 0.18s ease;
+}
+
+.lm-rev-item.open .lm-rev-arrow {
+  transform: rotate(90deg);
+  color: var(--accent);
+}
+
+.lm-rev-body {
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--lm-line);
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--bg) 88%, var(--ink) 4%);
+}
+
+.lm-rev-tab-panel {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 20px;
+  border: 1px solid var(--lm-line);
+  border-radius: 8px;
+  background: var(--lm-card);
+  font-size: 22px;
+  line-height: 1.65;
+}
+
+/* 2. 选择题与解析（quiz） */
+.lm-quiz-card {
+  border: 1px solid var(--lm-line);
+  border-radius: 10px;
+  padding: 16px 20px;
+  background: var(--lm-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.lm-quiz-prompt {
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.lm-quiz-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.lm-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.lm-quiz-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--lm-line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 19px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, transform 0.08s;
+}
+
+.lm-quiz-opt:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--lm-card-hover);
+}
+
+.lm-quiz-opt.picked {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+}
+
+.lm-quiz-opt.correct {
+  border-color: var(--lm-ok);
+  background: color-mix(in srgb, var(--lm-ok) 15%, var(--bg));
+  color: var(--ink);
+}
+
+.lm-quiz-opt.wrong {
+  border-color: var(--lm-bad);
+  background: color-mix(in srgb, var(--lm-bad) 15%, var(--bg));
+  color: var(--ink);
+}
+
+.lm-quiz-key {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--lm-line);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lm-quiz-opt.correct .lm-quiz-key {
+  background: var(--lm-ok);
+  border-color: var(--lm-ok);
+  color: #fff;
+}
+
+.lm-quiz-opt.wrong .lm-quiz-key {
+  background: var(--lm-bad);
+  border-color: var(--lm-bad);
+  color: #fff;
+}
+
+.lm-quiz-feedback {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 18px;
+  line-height: 1.55;
+  border-left: 4px solid var(--lm-line);
+  background: var(--bg);
+}
+
+.lm-quiz-feedback.ok {
+  border-left-color: var(--lm-ok);
+  background: color-mix(in srgb, var(--lm-ok) 10%, var(--bg));
+}
+
+.lm-quiz-feedback.bad {
+  border-left-color: var(--lm-bad);
+  background: color-mix(in srgb, var(--lm-bad) 10%, var(--bg));
+}
+
+.lm-quiz-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* 3. 小组积分大比拼（scoreboard） */
+.lm-sb-card {
+  border: 1px solid var(--lm-line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  background: var(--lm-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.lm-sb-timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--lm-line);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.lm-sb-clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 19px;
+  font-weight: 700;
+  min-width: 58px;
+  text-align: center;
+}
+
+.lm-sb-timer.is-done {
+  border-color: var(--lm-bad);
+  animation: lm-pulse-border 0.8s ease-in-out 4;
+}
+
+@keyframes lm-pulse-border {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 59, 50, 0); }
+  50% { box-shadow: 0 0 0 5px rgba(201, 59, 50, 0.35); }
+}
+
+.lm-sb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.lm-sb-team {
+  position: relative;
+  border: 2px solid var(--lm-line);
+  border-top-width: 6px;
+  border-radius: 8px;
+  padding: 12px 10px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: transform 0.14s, box-shadow 0.14s;
+}
+
+.lm-sb-team.leader {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.lm-sb-lead-tag {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.lm-sb-name {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lm-sb-score {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.lm-sb-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.lm-sb-step {
+  min-width: 44px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--lm-line);
+  border-radius: 6px;
+  background: var(--lm-card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lm-sb-step:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* 4. 翻翻卡（flip） */
+.lm-flip-scene {
+  width: 100%;
+  height: 100%;
+  perspective: 1200px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.lm-flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.lm-flip-scene.flipped .lm-flip-card {
+  transform: rotateY(180deg);
+}
+
+.lm-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: 1.5px solid var(--lm-line);
+  border-radius: 12px;
+  padding: 22px 26px;
+  background: var(--lm-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.lm-flip-back {
+  transform: rotateY(180deg);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+}
+
+.lm-flip-tag {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.lm-flip-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lm-flip-back .lm-flip-title {
+  color: var(--accent);
+}
+
+.lm-flip-body {
+  font-size: 21px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-flip-card {
+    transition: none;
+  }
+  .lm-flip-scene.flipped .lm-flip-card {
+    transform: none;
+  }
+  .lm-flip-scene .lm-flip-back {
+    display: none;
+  }
+  .lm-flip-scene.flipped .lm-flip-front {
+    display: none;
+  }
+  .lm-flip-scene.flipped .lm-flip-back {
+    display: flex;
+    transform: none;
+  }
+}
+
+/* 内嵌 KaTeX 字号贴合周围文本 */
+.lm-widget .katex {
+  font-size: 1.04em;
+}
+
+.lm-widget .katex-display {
+  margin: 0.35em 0;
+}

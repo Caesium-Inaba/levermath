@@ -8,7 +8,12 @@
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "isolatedModules": true
+    "isolatedModules": true,
+    "paths": {
+      "@levermath-editor": ["./src/editor/editor.ts"],
+      "@levermath-jxg-runtime": ["./src/engine/jxg-scene.ts"],
+      "@levermath-jxg-editor": ["./src/editor/jxg/enabled.ts"]
+    }
   },
   "include": ["src", "examples", "vite.config.ts"]
 }

@@ -1,0 +1,542 @@
+/* LeverMaTH GUI 编辑器样式：独立前缀 .lm-ed-*，使用系统无衬线字体，不干扰课件主题与子集字体。 */
+
+.lm-ed-topbar,
+.lm-ed-panel,
+.lm-ed-modal-mask,
+.lm-ed-toast,
+.lm-ed-draft-bar {
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  font-size: 12px;
+  color: #e8eef5;
+  box-sizing: border-box;
+}
+
+.lm-ed-topbar *,
+.lm-ed-panel *,
+.lm-ed-modal-mask *,
+.lm-ed-draft-bar * {
+  box-sizing: border-box;
+}
+
+.deck.presenting .lm-ed-topbar,
+.deck.presenting .lm-ed-panel,
+.deck.presenting .lm-ed-overlay,
+.deck.presenting .lm-ed-modal-mask,
+.deck.presenting .lm-ed-toast,
+.deck.presenting .lm-ed-draft-bar {
+  display: none !important;
+}
+
+/* 顶部编辑工具条 */
+.lm-ed-topbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 6px;
+  background: #17202b;
+  border-bottom: 1px solid #2e3d4f;
+  overflow-x: auto;
+  z-index: 40;
+}
+
+.lm-ed-brand {
+  font-weight: 600;
+  color: #f3d35b;
+  margin-right: 1px;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.lm-ed-sep {
+  width: 1px;
+  height: 16px;
+  background: #334357;
+  margin: 0 2px;
+  flex: 0 0 auto;
+}
+
+.lm-ed-topbar .lm-ed-btn {
+  height: 25px;
+  padding: 0 5px;
+  font-size: 11px;
+}
+
+.lm-ed-topbar .lm-ed-sep {
+  margin: 0 1px;
+}
+
+.lm-ed-spacer {
+  flex: 1;
+  min-width: 6px;
+}
+
+.lm-ed-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 7px;
+  border: 1px solid #35465b;
+  border-radius: 4px;
+  background: #202c3a;
+  color: #e6edf5;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.lm-ed-btn:hover:not(:disabled) {
+  background: #2b3b4e;
+  border-color: #6282a6;
+}
+
+.lm-ed-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.lm-ed-btn.primary {
+  background: #2d6cdf;
+  border-color: #4b84eb;
+  color: #fff;
+}
+
+.lm-ed-btn.primary:hover:not(:disabled) {
+  background: #3a79eb;
+}
+
+.lm-ed-btn.danger {
+  border-color: #7c383e;
+  color: #ff9fa6;
+}
+
+.lm-ed-btn.danger:hover:not(:disabled) {
+  background: #5a262b;
+  border-color: #c4545e;
+}
+
+.lm-ed-btn.active {
+  background: #354d2b;
+  border-color: #6ca652;
+  color: #d6f5c7;
+}
+
+/* 草稿提示条 */
+.lm-ed-draft-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: #332a14;
+  border-bottom: 1px solid #6b5320;
+  color: #ffe39b;
+  z-index: 39;
+}
+
+/* 右侧属性面板 */
+.lm-ed-panel {
+  width: 292px;
+  flex: 0 0 292px;
+  height: 100%;
+  background: #17202b;
+  border-left: 1px solid #2e3d4f;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 35;
+}
+
+.lm-ed-section {
+  border: 1px solid #2b394a;
+  border-radius: 6px;
+  padding: 10px;
+  background: #1c2734;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lm-ed-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #93a7be;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lm-ed-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lm-ed-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.lm-ed-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lm-ed-field label {
+  font-size: 11px;
+  color: #9bb0c7;
+}
+
+.lm-ed-input,
+.lm-ed-select,
+.lm-ed-textarea {
+  width: 100%;
+  border: 1px solid #35465b;
+  border-radius: 4px;
+  background: #111922;
+  color: #edf3f9;
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 7px;
+  outline: none;
+}
+
+.lm-ed-input:focus,
+.lm-ed-select:focus,
+.lm-ed-textarea:focus {
+  border-color: #5b93f0;
+}
+
+.lm-ed-textarea {
+  resize: vertical;
+  min-height: 76px;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.lm-ed-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.lm-ed-chip {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 3px 7px;
+  border: 1px solid #405975;
+  border-radius: 999px;
+  background: #233345;
+  color: #cde3fb;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.lm-ed-chip:hover {
+  border-color: #6ea8fe;
+  background: #2c435d;
+}
+
+.lm-ed-hint {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #8ea4bc;
+  margin: 0;
+}
+
+.lm-ed-warn {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #ffd085;
+  background: rgba(128, 90, 20, 0.25);
+  border: 1px solid #755824;
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+/* 舞台同步叠加层（1280×720，与 .stage 共用 transform，绝不插入 .frame 内部） */
+.lm-ed-overlay {
+  position: absolute;
+  width: 1280px;
+  height: 720px;
+  transform-origin: center center;
+  pointer-events: auto;
+  z-index: 20;
+  cursor: default;
+}
+
+.lm-ed-overlay.grid-on {
+  background-image:
+    linear-gradient(to right, rgba(91, 147, 240, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(91, 147, 240, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.lm-ed-badge {
+  position: absolute;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(34, 88, 185, 0.88);
+  color: #fff;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translate(0, -100%);
+}
+
+.lm-ed-badge.move {
+  background: rgba(168, 108, 22, 0.9);
+}
+
+.lm-ed-badge.emph {
+  background: rgba(154, 48, 98, 0.9);
+}
+
+.lm-ed-interactive-mask {
+  position: absolute;
+  border: 1px dashed rgba(212, 130, 32, 0.85);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(212, 130, 32, 0.05),
+    rgba(212, 130, 32, 0.05) 8px,
+    rgba(212, 130, 32, 0.12) 8px,
+    rgba(212, 130, 32, 0.12) 16px
+  );
+  pointer-events: none;
+}
+
+.lm-ed-interactive-tag {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(40, 28, 10, 0.82);
+  color: #ffd591;
+  font-family: "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.lm-ed-hover-box {
+  position: absolute;
+  border: 1px dashed rgba(75, 132, 235, 0.65);
+  pointer-events: none;
+}
+
+.lm-ed-sel-box {
+  position: absolute;
+  border: 2px solid #2d6cdf;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+
+.lm-ed-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border: 2px solid #2d6cdf;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.lm-ed-handle[data-h="nw"],
+.lm-ed-handle[data-h="se"] { cursor: nwse-resize; }
+.lm-ed-handle[data-h="ne"],
+.lm-ed-handle[data-h="sw"] { cursor: nesw-resize; }
+.lm-ed-handle[data-h="n"],
+.lm-ed-handle[data-h="s"] { cursor: ns-resize; }
+.lm-ed-handle[data-h="e"],
+.lm-ed-handle[data-h="w"] { cursor: ew-resize; }
+
+/* 就地文本编辑框 */
+.lm-ed-inline-input {
+  position: absolute;
+  border: 2px solid #2d6cdf;
+  background: rgba(255, 255, 255, 0.96);
+  color: #1b222c;
+  padding: 6px 8px;
+  font-family: "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 1.4;
+  resize: both;
+  outline: none;
+  z-index: 30;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* KaTeX 实时源码编辑弹窗 & 确认弹窗 */
+.lm-ed-modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 13, 20, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100000;
+}
+
+.lm-ed-modal {
+  width: min(860px, 96vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #17202b;
+  border: 1px solid #35475e;
+  border-radius: 10px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.lm-ed-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lm-ed-modal-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f4f7fb;
+}
+
+.lm-ed-katex-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .lm-ed-katex-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lm-ed-katex-source {
+  width: 100%;
+  min-height: 150px;
+  border: 1px solid #3b4f67;
+  border-radius: 6px;
+  background: #0e151e;
+  color: #edf4fc;
+  padding: 10px;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+
+.lm-ed-katex-source:focus {
+  border-color: #5b93f0;
+}
+
+.lm-ed-katex-preview {
+  min-height: 150px;
+  border: 1px solid #3b4f67;
+  border-radius: 6px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  overflow-x: auto;
+  overflow-y: auto;
+  font-size: 22px;
+}
+
+.lm-ed-katex-preview > .katex,
+.lm-ed-katex-preview > .katex-display {
+  margin: auto;
+  flex: 0 0 auto;
+}
+
+.lm-ed-katex-error {
+  min-height: 18px;
+  font-size: 12px;
+  color: #ff9c9c;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  white-space: pre-wrap;
+}
+
+.lm-ed-katex-error.ok {
+  color: #8ee39d;
+}
+
+.lm-ed-snippets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.lm-ed-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lm-ed-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #d6e2ef;
+}
+
+/* 轻量提示条 */
+.lm-ed-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 58px;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: rgba(20, 29, 40, 0.94);
+  border: 1px solid #486280;
+  color: #f4f7fb;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 100001;
+  pointer-events: none;
+}
+
+/* 缩略图编辑小按钮 */
+.thumb-ed-actions {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.12s;
+  z-index: 3;
+}
+
+.deck.editing .thumb:hover .thumb-ed-actions,
+.deck.editing .thumb.active .thumb-ed-actions {
+  opacity: 1;
+}

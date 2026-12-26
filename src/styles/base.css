@@ -34,9 +34,10 @@ body {
 }
 
 .deck-side {
-  width: 168px;
-  flex: 0 0 168px;
+  width: 178px;
+  flex: 0 0 178px;
   padding: 10px;
+  overflow-x: hidden;
   overflow-y: auto;
   background: var(--side);
   border-right: 1px solid var(--grid);
@@ -105,31 +106,80 @@ body {
   height: 44px;
   align-items: center;
   justify-content: space-between;
-  padding: 0 18px;
+  gap: 12px;
+  padding: 0 14px;
   border-top: 1px solid var(--grid);
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
   font-size: 13px;
   color: var(--muted);
 }
 
+.deck-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.deck-page {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.deck-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--grid);
+  opacity: 0.7;
+}
+
+.deck-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deck-step {
+  padding: 2px 7px;
+  border: 1px solid var(--grid);
+  border-radius: 999px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
 .deck-actions {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
 }
 
 .deck-bar button {
-  padding: 5px 12px;
+  height: 28px;
+  padding: 0 11px;
   border: 1px solid var(--grid);
+  border-radius: 4px;
   background: transparent;
   color: var(--ink);
-  font: inherit;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
   font-size: 13px;
+  line-height: 1;
   cursor: pointer;
+  white-space: nowrap;
 }
 
-.deck-bar button:hover {
+.deck-bar button:hover,
+.deck-bar button.active {
   border-color: var(--accent);
   background: var(--accent);
-  color: #18232d;
+  color: var(--bg);
+}
+
+.deck.side-collapsed .deck-side {
+  display: none;
 }
 
 .deck.presenting .deck-side,
@@ -228,7 +278,7 @@ body {
   color: var(--muted);
 }
 
-/* 许可全文在放映时可打开查阅，收起时不覆盖翻页区域。 */
+/* 许可全文：JS 接管后由工具条“许可”按钮居中弹窗展示，无 JS 时仍保留左下角折叠入口。 */
 #levermath-licenses {
   position: fixed;
   left: 8px;
@@ -247,6 +297,31 @@ body {
 #levermath-licenses summary { cursor: pointer; }
 #levermath-licenses:not([open]) { pointer-events: none; }
 #levermath-licenses:not([open]) summary { pointer-events: auto; }
+
+#levermath-licenses[data-managed="1"]:not([data-modal-open="1"]) {
+  display: none;
+}
+
+#levermath-licenses[data-modal-open="1"] {
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: min(680px, 92vw);
+  max-height: 82vh;
+  padding: 16px 20px;
+  border-radius: 8px;
+  border-color: #666;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+  pointer-events: auto;
+}
+
+.lm-lic-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 13, 20, 0.56);
+  z-index: 999998;
+}
 
 /* 帧内平移示例：物体在整个过程中保持可见 */
 .frame .motion-track {

@@ -1,6 +1,8 @@
-export type InteractiveMounter = (el: HTMLElement) => void
+export type InteractiveCleanup = () => void
+export type InteractiveMounter = (el: HTMLElement) => void | InteractiveCleanup
 
 const registry = new Map<string, InteractiveMounter>()
+const cleanups = new WeakMap<HTMLElement, InteractiveCleanup>()
 
 export function registerInteractive(name: string, mount: InteractiveMounter): void {
   registry.set(name, mount)
@@ -17,6 +19,20 @@ export function mountInteractives(root: ParentNode = document): void {
       return
     }
     el.dataset.mounted = '1'
-    mount(el)
+    const cleanup = mount(el)
+    if (typeof cleanup === 'function') {
+      cleanups.set(el, cleanup)
+    }
+  })
+}
+
+export function unmountInteractives(root: ParentNode = document): void {
+  root.querySelectorAll<HTMLElement>('[data-interactive]').forEach((el) => {
+    const cleanup = cleanups.get(el)
+    if (cleanup) {
+      cleanup()
+      cleanups.delete(el)
+    }
+    delete el.dataset.mounted
   })
 }
